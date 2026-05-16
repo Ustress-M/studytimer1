@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String         @id @default(cuid())
+  email     String         @unique
+  name      String?
+  password  String
+  createdAt DateTime       @default(now())
+  subjects  Subject[]
+  sessions  StudySession[]
+  goals     DailyGoal[]
+}
+
+model Subject {
+  id       String         @id @default(cuid())
+  userId   String
+  name     String
+  color    String         @default("#0066cc")
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions StudySession[]
+
+  @@unique([userId, name])
+}
+
+model StudySession {
+  id        String    @id @default(cuid())
+  userId    String
+  subjectId String?
+  startTime DateTime
+  endTime   DateTime?
+  duration  Int
+  mode      TimerMode
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject   Subject?  @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+
+  @@index([userId, startTime])
+}
+
+model DailyGoal {
+  id            String @id @default(cuid())
+  userId        String
+  targetSeconds Int
+  date          String
+  user          User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+enum TimerMode {
+  STOPWATCH
+  COUNTDOWN
+}
