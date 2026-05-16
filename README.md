@@ -52,8 +52,8 @@ npm run dev
 
 - [docs/PLAN.md](./docs/PLAN.md) — 구현 계획서
 
-## 배포 시 (PlanetScale)
+## Vercel 배포 (인터넷에 올리기)
 
-1. `prisma/schema.prisma`의 `provider`를 `mysql`로 변경
-2. `DATABASE_URL`에 PlanetScale 연결 문자열 설정
-3. `npx prisma migrate deploy`
+**처음 배포하시나요?** → **[docs/DEPLOY-VERCEL.md](./docs/DEPLOY-VERCEL.md)** 를 번호 순서대로 따라 하세요.
+
+요약: [Vercel](https://vercel.com) 가입 → GitHub `studytimer1` Import → **Storage**에서 Postgres 생성 → 환경 변수 3개 설정 → Redeploy
